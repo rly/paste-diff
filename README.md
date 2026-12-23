@@ -2,6 +2,8 @@
 
 Paste revised prose over a selection in VS Code as tracked changes, then accept or reject each one in place. Removed text is crossed out in red, and added text next to it is green.
 
+![A paragraph is replaced with Paste as Diff. Two of the tracked changes are accepted and one is rejected.](docs/demo.gif)
+
 ## Install
 
 1. Download the `.vsix` file from the [latest release](https://github.com/rly/paste-diff/releases/latest).
