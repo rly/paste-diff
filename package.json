@@ -1,0 +1,141 @@
+{
+  "name": "paste-diff",
+  "displayName": "Paste Diff",
+  "description": "Paste revised prose over a selection as tracked changes, then accept or reject each one in place.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "test": "node --test test/core.test.js",
+    "test:integration": "node test/integration/run.js",
+    "package": "npx --yes @vscode/vsce package --allow-missing-repository --skip-license"
+  },
+  "contributes": {
+    "configuration": {
+      "title": "Paste Diff",
+      "properties": {
+        "pasteDiff.languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "markdown",
+            "plaintext"
+          ],
+          "description": "Language IDs of the files in which tracked changes are recognized. Some languages use the same symbols as CriticMarkup for comments, for example {-- in Haskell."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "pasteDiff.paste",
+        "title": "Paste as Diff",
+        "category": "Paste Diff"
+      },
+      {
+        "command": "pasteDiff.reviewRevisedFile",
+        "title": "Review Revised File",
+        "category": "Paste Diff"
+      },
+      {
+        "command": "pasteDiff.acceptChange",
+        "title": "Accept Change",
+        "category": "Paste Diff"
+      },
+      {
+        "command": "pasteDiff.rejectChange",
+        "title": "Reject Change",
+        "category": "Paste Diff"
+      },
+      {
+        "command": "pasteDiff.acceptAll",
+        "title": "Accept All Changes",
+        "category": "Paste Diff",
+        "icon": "$(check-all)"
+      },
+      {
+        "command": "pasteDiff.rejectAll",
+        "title": "Reject All Changes",
+        "category": "Paste Diff",
+        "icon": "$(close-all)"
+      },
+      {
+        "command": "pasteDiff.nextChange",
+        "title": "Next Change",
+        "category": "Paste Diff"
+      },
+      {
+        "command": "pasteDiff.previousChange",
+        "title": "Previous Change",
+        "category": "Paste Diff"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "pasteDiff.paste",
+        "key": "ctrl+alt+v",
+        "mac": "cmd+alt+v",
+        "when": "editorTextFocus && editorHasSelection && !editorReadonly"
+      },
+      {
+        "command": "pasteDiff.acceptChange",
+        "key": "ctrl+alt+y",
+        "mac": "cmd+alt+y",
+        "when": "editorTextFocus && pasteDiff.hasChanges"
+      },
+      {
+        "command": "pasteDiff.rejectChange",
+        "key": "ctrl+alt+n",
+        "mac": "cmd+alt+n",
+        "when": "editorTextFocus && pasteDiff.hasChanges"
+      },
+      {
+        "command": "pasteDiff.nextChange",
+        "key": "ctrl+alt+.",
+        "mac": "cmd+alt+.",
+        "when": "editorTextFocus && pasteDiff.hasChanges"
+      },
+      {
+        "command": "pasteDiff.previousChange",
+        "key": "ctrl+alt+,",
+        "mac": "cmd+alt+,",
+        "when": "editorTextFocus && pasteDiff.hasChanges"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "pasteDiff.acceptAll",
+          "when": "pasteDiff.hasChanges",
+          "group": "navigation@1"
+        },
+        {
+          "command": "pasteDiff.rejectAll",
+          "when": "pasteDiff.hasChanges",
+          "group": "navigation@2"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "pasteDiff.paste",
+          "when": "editorHasSelection && !editorReadonly",
+          "group": "9_cutcopypaste@5"
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "diff": "^9.0.0"
+  }
+}
