@@ -2,6 +2,11 @@
 
 Paste revised prose over a selection in VS Code as tracked changes, then accept or reject each one in place. Removed text is crossed out in red, and added text next to it is green.
 
+## Install
+
+1. Download the `.vsix` file from the [latest release](https://github.com/rly/paste-diff/releases/latest).
+2. In VS Code, run **Extensions: Install from VSIX...** from the Command Palette and choose the file.
+
 ## Use
 
 There are two ways to start a review in a Markdown or plain text file:
@@ -29,3 +34,7 @@ You can also click a change to show links that accept or reject it. The buttons 
 ## Development
 
 Run `npm install`, then `npm test` for the text logic, `npm run test:integration` to test in a separate VS Code window, and `npm run package` to build the extension. Set `VSCODE_PATH` if VS Code is not in the macOS Applications folder. The integration tests use the clipboard and restore its text afterward.
+
+## License
+
+[MIT](LICENSE)
